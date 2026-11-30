@@ -56,8 +56,9 @@
   async function welcome() {
     const S = G.store.get();
     if (S.view === 'map') return;
-    // Avant le 1er décembre : le narrateur dit seulement qu'il n'y a rien pour l'instant (l'introduction attendra le jour J).
-    if (!G.time.isUnlocked(1)) {
+    // Avant l'arrivée prévue de Flocon (la veille au soir) : le narrateur dit seulement qu'il n'y a rien pour l'instant.
+    const open = G.time.isUnlocked(1);
+    if (!open && !G.progress.hasFlocon() && !G.time.floconOpen()) {
       const date = G.time.long(G.time.unlockDate(1));
       await G.chapter.mini((G.data.defaults.narratorBeforeStart || []).map((l) => Object.assign({}, l, { text: l.text.replace('{date}', date) })));
       G.hud.refresh();
@@ -76,6 +77,15 @@
       return;
     }
     if (!S.started) { S.started = true; G.store.save(); }
+    // La veille : Flocon est déjà là, mais les portes du royaume ne s'ouvrent qu'à minuit.
+    if (!open) {
+      const date = G.time.long(G.time.unlockDate(1));
+      await G.chapter.mini((G.data.defaults.eveReturn || []).map((l) => (l.text ? Object.assign({}, l, { text: l.text.replace('{date}', date) }) : l)));
+      G.hud.refresh();
+      return;
+    }
+    // Premier retour après minuit, si Flocon est arrivé la veille : le royaume s'éveille et le jour 1 s'allume.
+    if (S.floconEarly && !S.awakened) { S.awakened = true; G.store.save(); await G.chapter.awaken(); return; }
     // Retour d'une joueuse : un petit mot si une porte l'attend
     const nd = G.progress.nextDay();
     if (!nd) return;

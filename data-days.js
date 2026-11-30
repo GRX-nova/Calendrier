@@ -82,16 +82,26 @@
       // Flocon est déjà un doudou dans le vrai monde : envoyé à l'aventurière (qui le reçoit le 1er décembre)
       // parce qu'elle est l'une des seules à avoir encore la magie de Noël.
       F('repose', "Ouf… Le voyage a été long, tu sais. Très, très long. Je ne pensais pas qu’un bonhomme de neige pouvait être aussi fatigué !", { prologue: true }),
-      F('serein', "Dans ton monde, je suis un doudou. Un petit bonhomme de neige tout doux, qui devait arriver jusqu’à toi pour le 1ᵉʳ décembre. Et me voilà !", { prologue: true }),
+      F('serein', "Dans ton monde, je suis un doudou. Un petit bonhomme de neige tout doux, qui devait arriver jusqu’à toi pour le début de décembre. Et me voilà !", { prologue: true }),
       F('cherche', "Tu te demandes pourquoi toi ? Parce que dans ton monde, presque tout le monde a oublié la magie de Noël. Toi, tu l’as encore en toi : tu es l’une des seules. C’est vers toi qu’on m’a envoyé.", { prologue: true }),
       F('fier', "Mais ne t’inquiète pas : un aventurier de ma catégorie se remet très vite d’un voyage. Surtout quand le royaume a besoin de lui.")
     ],
     // Puis, selon qu'on est avant ou à partir du 1er décembre ({date} = jour d'ouverture) :
+    // (la veille au soir : Flocon arrive, mais le jour 1 n'ouvre qu'à minuit)
     welcomeEarly: [
-      F('malicieux', "Oh ! Tu es en avance ! Très en avance. Les portes du royaume ne s’ouvriront que le {date}."),
+      F('malicieux', "Bon… je suis un tout petit peu en avance. Les portes du royaume ne s’ouvriront qu’à minuit, le {date}."),
       F('serein', "En attendant, tu peux regarder autour de toi. Et si tu as une question, touche-moi dans mon petit coin. Je suis officiellement responsable de l’orientation des aventuriers."),
-      F('determine', "Reviens ce jour-là. Le royaume aura besoin de nous."),
+      F('determine', "Reviens demain. Le royaume aura besoin de nous."),
       F('fier', "Et je préfère te prévenir : je suis excellent dans les situations dangereuses. Tant qu’elles ne sont pas trop dangereuses.")
+    ],
+    // Si elle revient la veille au soir, Flocon déjà là :
+    eveReturn: [
+      F('serein', "Te revoilà ! Les portes du royaume ne s’ouvriront qu’à minuit, le {date}."),
+      F('malicieux', "Reviens demain : je t’attends ici, bien au chaud. Façon de parler, évidemment. Je suis un bonhomme de neige.")
+    ],
+    // Le 1er décembre, premier retour après une arrivée la veille (suivi de welcomeNow) :
+    awakening: [
+      F('content', "Te revoilà ! Ça y est : minuit est passé, nous sommes le 1ᵉʳ décembre !")
     ],
     welcomeNow: [
       N("Autour de vous, les guirlandes vacillent. Une étrange tristesse flotte dans l’air, comme si le royaume avait oublié quelque chose d’essentiel."),

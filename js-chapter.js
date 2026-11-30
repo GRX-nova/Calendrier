@@ -342,8 +342,18 @@
     const early = info.status === 'locked' && info.reason === 'date';
     const date = G.time.long(G.time.unlockDate(1));
     const tail = (early ? d.welcomeEarly : d.welcomeNow).map((l) => (l.text ? Object.assign({}, l, { text: l.text.replace('{date}', date) }) : l));
+    if (early) { G.store.get().floconEarly = true; G.store.save(); }   // (arrivé la veille : le réveil du royaume se fera à minuit, voir awaken)
     G.hud.refresh();
     await mini([].concat(d.floconArrival, tail));
+    G.scene.renderSpots(); G.scene.playUnlockFx(); G.hud.refresh();
+  }
+
+  /* ---------- le 1er décembre, si Flocon est arrivé la veille : le royaume s'éveille ---------- */
+  async function awaken() {
+    if (busy || active) return;
+    const d = G.data.defaults;
+    G.hud.refresh();
+    await mini([].concat(d.awakening || [], d.welcomeNow));
     G.scene.renderSpots(); G.scene.playUnlockFx(); G.hud.refresh();
   }
 
@@ -436,5 +446,5 @@
   }
   function quit() { G.abortAll(); }
 
-  G.chapter = { grantDoc, isActive, currentDay, onSpot, openDay, replay, mini, playLines, floconArrives, goZone, goToDay, toggleMap, back, quit, arrive };
+  G.chapter = { grantDoc, isActive, currentDay, onSpot, openDay, replay, mini, playLines, floconArrives, awaken, goZone, goToDay, toggleMap, back, quit, arrive };
 })();

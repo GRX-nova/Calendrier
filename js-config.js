@@ -11,6 +11,7 @@ Game.config = {
   // Calendrier : les journées s'ouvrent à la date réelle (décembre de cette année).
   year: 2026,
   unlockHour: 0,            // heure d'ouverture de chaque journée (0 = minuit)
+  floconFrom: { month: 11, day: 30, hour: 21 },   // la veille : à partir du 30 novembre 21 h, Flocon peut déjà arriver (code de sa carte) ; le jour 1 attend minuit
 
   // Prénom de l'héroïne : remplace {nom} dans tous les dialogues.
   heroName: "Laura",

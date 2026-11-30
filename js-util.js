@@ -128,6 +128,8 @@
     isFake() { return this.offset !== 0; },
     unlockDate(day) { return new Date(G.config.year, 11, day, G.config.unlockHour, 0, 0); },
     isUnlocked(day) { return this.now() >= this.unlockDate(day); },
+    /** La veille : à partir de quand Flocon peut arriver (config.floconFrom), avant l'ouverture du jour 1. */
+    floconOpen() { const f = G.config.floconFrom; return f ? this.now() >= new Date(G.config.year, f.month - 1, f.day, f.hour || 0, 0, 0) : this.isUnlocked(1); },
     long(d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/(^|\s)1 /, '$11er '); },   // (« 1er décembre »)
     short(d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); },
     iso() { return this.now().toISOString(); }

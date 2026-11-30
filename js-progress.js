@@ -15,7 +15,7 @@
   /** Flocon est-il arrivé ? (Il apparaît quand on entre le code de son objet dans le sac.) */
   const hasFlocon = () => G.store.hasItem('flocon');
   /** Avant le 1er jour (et sans Flocon) : le royaume dort. Rien ne doit laisser deviner qu'un compagnon ou des objets arrivent. */
-  const beforeStart = () => !hasFlocon() && !G.time.isUnlocked(1);
+  const beforeStart = () => !hasFlocon() && !G.time.floconOpen();   // (jusqu'à l'arrivée possible de Flocon, la veille au soir)
 
   /** Statut d'un lieu : done | started | available | locked (+ reason: flocon | zone | date | seq). */
   function spotStatus(day) {
