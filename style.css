@@ -319,12 +319,21 @@ body.dlg-open #toasts { bottom: auto; top: calc(var(--hud-h) + var(--safe-t) + 5
 .tabs .code-open { align-self: center; margin: 0 0 6px; }
 .attn { animation: ping-soft 1.6s infinite; box-shadow: 0 0 0 3px rgb(255 224 138 / .8), 0 0 18px rgb(255 214 110 / .9); }
 .inv-empty { text-align: center; padding: 10px 6px; }
-.inv-empty .gift-ico { margin: 0 auto 6px; }
+.inv-empty .gift-ico { display: block; margin: 0 auto 6px; }   /* (bloc : sinon le cadeau prenait toute la largeur) */
 .inv-flocon { display: flex; align-items: flex-end; gap: 6px; margin-top: 14px; padding-top: 6px; border-top: 1px dashed rgb(138 90 43 / .4); min-height: 96px; }
 .inv-flocon .fl-pic { flex: none; border: 0; background: none; padding: 0; cursor: pointer; }
 .inv-flocon img { display: block; height: 92px; width: auto; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35)); transform-origin: 50% 100%; }
 .inv-flocon .fl-bubble { margin-bottom: 26px; font-size: 1.02rem; animation-duration: .25s; }
 .inv-flocon .fl-bubble::before { background: var(--paper); }
+@media (min-width: 700px) and (max-height: 720px) {   /* écrans d'ordinateur peu hauts : le sac tient sans couper Flocon */
+  .det-art { width: 104px; height: 104px; padding: 10px; }
+  .inv-detail { gap: 6px; }
+  .inv-flocon { margin-top: 8px; min-height: 0; }
+  .inv-flocon img { height: 64px; }
+  .inv-flocon .fl-bubble { margin-bottom: 16px; }
+  .frag-list { font-size: .88rem; gap: 2px 12px; }
+  .frag-list b { width: 20px; height: 20px; }
+}
 
 /* Étoile */
 .star-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: center; }

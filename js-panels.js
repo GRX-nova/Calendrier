@@ -113,7 +113,8 @@
     function renderItems() {
       const wrap = h('div', { class: 'inv-wrap' });
       const grid = h('div', { class: 'inv-grid' });
-      for (let i = 0; i < total; i++) {
+      const nSlots = Math.max(total, Math.ceil(items.length / 6) * 6);   // (Flocon + 24 cadeaux = 25 objets : une rangée de plus à la fin)
+      for (let i = 0; i < nSlots; i++) {
         const it = items[i];
         if (!it) { grid.append(h('div', { class: 'slot empty', 'aria-hidden': 'true' })); continue; }
         const def = G.data.items[it.id];
