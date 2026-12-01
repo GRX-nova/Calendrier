@@ -20,6 +20,15 @@
   const def = (id) => (id === 'final' ? G.data.souvenirFinal : list().find((x) => x.id === id));
   const has = (id) => !!S().souvenirs[id];
   const count = () => list().filter((x) => has(x.id)).length;
+  // La zone d'un souvenir (celle de son mini-jeu ou de sa balade) : tant qu'elle n'est pas découverte,
+  // l'album n'en montre ni l'image, ni l'indice (pas de spoil des zones suivantes).
+  function zoneOf(x) {
+    if (x.explore) return x.explore;
+    const dec = G.data.decor || {};
+    for (const z of Object.keys(dec)) if ((dec[z] || []).some((sp) => sp.game && sp.game === x.game)) return Number(z);
+    return null;
+  }
+  const zoneKnown = (x) => { const z = zoneOf(x); return !z || (S().zonesSeen || []).includes(z); };
 
   function grant(id, extra) {
     if (has(id)) return false;
@@ -158,9 +167,10 @@
   function photo(x, o) {
     o = o || {};
     const got = o.locked ? false : has(x.id);
+    const unknown = !got && x.id !== 'final' && !zoneKnown(x);        // un lieu pas encore découvert : ni image, ni indice
     const real = x.id === 'final' && got ? getPhoto() : null;          // la vraie photo, si elle a été prise
     const starBack = G.progress.isFinaleDone() || G.store.get().finaleSeen;
-    const [img, size, pos] = real ? [real, 'cover', 'center'] : ((!starBack && x.photoAvant) || x.photo || []);
+    const [img, size, pos] = unknown ? [] : real ? [real, 'cover', 'center'] : ((!starBack && x.photoAvant) || x.photo || []);
     const bg = h('div', { class: 'sv-bg' });
     if (img) { bg.style.backgroundImage = `url("${img}")`; bg.style.backgroundSize = size || 'cover'; bg.style.backgroundPosition = pos || 'center'; }
     const [ovSide, ovExpr] = (real ? photoOverlay() : '').split('|');
@@ -171,7 +181,7 @@
     const rec = S().souvenirs[x.id];
     const cap = h('figcaption', null,
       h('strong', { html: G.rich(got ? (x.caption && o.big ? x.caption : x.title) : '???') }),
-      h('small', null, got ? (rec && rec.at ? G.fmtDate(rec.at) : '') : x.hint || ''));
+      h('small', null, got ? (rec && rec.at ? G.fmtDate(rec.at) : '') : unknown ? "Un endroit que vous n’avez pas encore découvert…" : x.hint || ''));
     const fig = h('figure', { class: 'sv-pola' + (got ? '' : ' locked') + (o.big ? ' big' : '') + (x.id === 'final' ? ' final' : '') }, shot, cap,
       got && stampOf(x) ? h('span', { class: 'sv-stamp' }, stampOf(x)) : null);
     return fig;

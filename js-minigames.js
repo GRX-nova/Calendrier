@@ -270,7 +270,7 @@
       introExpr: 'amoureux',
       intro: "Le panier de Mme Cannelle s’est renversé sur le stand ! Aide-moi à tout rattraper avant que ça tombe dans la neige. Je me dévoue : c’est moi qui attrape.",
       howto: "Déplace Flocon avec le doigt ou la souris (ou les flèches ← →).\n**Biscuit** +1 · **sucre d’orge** +3.\nAttention : **3 morceaux de charbon**, et la partie est finie !",
-      tiers: [50, 150, 250],
+      tiers: [50, 150, 290],
       msg: {
         zero: [['triste', "Zéro ? Ce n’est pas grave… J’avoue, j’ai peut-être mangé deux ou trois biscuits pendant que tu jouais."]],
         low: [['content', "Pas mal du tout ! Mais mon ventre est sûr que tu peux faire mieux."], ['malicieux', "Joli ! Il en reste quelques-uns par terre… Je m’en occupe. Pour la science."]],

@@ -20,8 +20,8 @@
     { id: 'friandises-2', game: 'friandises', need: 150, expr: 'fier', photo: [V, '220% auto', '2% 75%'],
       title: "Le goûteur officiel", hint: "Fais 150 points au stand de friandises.",
       text: "Mme Cannelle est passée devant le stand et elle a ouvert de grands yeux : pas une seule friandise par terre ! Elle dit qu’on pourrait ouvrir une boutique. Moi, je serais le goûteur officiel. C’est un métier très sérieux." },
-    { id: 'friandises-3', game: 'friandises', need: 250, expr: 'victoire', photo: [V, '300% auto', '0% 70%'],
-      title: "Les maîtres du stand", hint: "Fais 250 points au stand de friandises.",
+    { id: 'friandises-3', game: 'friandises', need: 290, expr: 'victoire', photo: [V, '300% auto', '0% 70%'],
+      title: "Les maîtres du stand", hint: "Fais 290 points au stand de friandises.",
       text: "Le stand n’avait jamais vu ça. {nom} attrapait tout, et même le charbon faisait des détours pour l’éviter. Je l’écris ici pour que personne ne dise que j’exagère. (Je n’exagère jamais. Presque jamais.)" },
 
     /* --- les lucioles de la cascade (zone 2) --- */
