@@ -41,3 +41,15 @@ Game.config = {
   //   et sa ligne <script> dans index.html).
   dev: false
 };
+
+// MODE TEST DES MINI-JEUX : ajouter « ?testjeux » à la fin de l'adresse du jeu.
+// Un menu permet de lancer chaque mini-jeu (classique ou difficile), avec une sauvegarde À PART :
+// la partie de l'aventurière n'est jamais touchée.
+(function () {
+  try {
+    if (/[?&]testjeux\b/i.test(window.location.search)) {
+      window.Game.config.testGames = true;
+      window.Game.config.saveKey += '::test-jeux';
+    }
+  } catch (e) { /* rien */ }
+})();

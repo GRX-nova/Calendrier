@@ -1,12 +1,14 @@
 /* ==========================================================================
    SOUVENIRS — l'album de Flocon (onglet « Souvenirs » du Journal).
 
-   16 souvenirs, écrits par Flocon :
+   20 souvenirs, écrits par Flocon :
    • 3 par mini-jeu (js/minigames.js) : need = 0 → une première partie suffit ; sinon le score à atteindre.
+   • 1 « défi » par mini-jeu (hard: true) : le score à atteindre en MODE DIFFICILE
+     (ce mode s'ouvre quand les 3 souvenirs du jeu sont dans l'album).
    • 1 par zone : explore = n° de zone → avoir cliqué sur tous les endroits du décor de la zone (data/decor.js).
    Chaque souvenir est présenté comme une photo : un morceau du décor (photo = [image, taille, position])
    et Flocon (expr = son expression).
-   Dès que les 16 sont réunis : la grande photo finale (final).
+   Dès que les 20 sont réunis : la grande photo finale (final).
    {nom} = le prénom de l'héroïne.
    ========================================================================== */
 (function () {
@@ -57,6 +59,20 @@
       title: "Rien ne nous échappe", hint: "Fais 260 points aux paires du sac renversé.",
       text: "Toute notre aventure était étalée sur les marches, et {nom} se souvenait de chaque objet, de chaque jour. Moi aussi, je m’en souviens. Et je m’en souviendrai toujours." },
 
+    /* --- les défis du mode difficile (un par mini-jeu) --- */
+    { id: 'friandises-defi', game: 'friandises', hard: true, need: 130, expr: 'determine', photo: [V, '340% auto', '0% 74%'],
+      title: "Plus fort que le vent", hint: "Gagne les 3 souvenirs du stand de friandises, puis fais 130 points en mode difficile.",
+      text: "Le vent soufflait, le charbon pleuvait, et {nom} n’a rien lâché. Mme Cannelle dit qu’on a battu le record du stand. Moi, je dis qu’on a surtout battu le vent. Il boude encore." },
+    { id: 'lucioles-defi', game: 'lucioles', hard: true, need: 22, expr: 'malicieux', photo: [FO, '300% auto', '72% 84%'],
+      title: "Plus rapides que les farceuses", hint: "Gagne les 3 souvenirs des lucioles, puis fais 22 points en mode difficile.",
+      text: "Les lucioles farceuses ont tout essayé : clignoter, zigzaguer, se cacher derrière le houx. Mais {nom} les a toutes vues. Depuis, quand elles nous croisent, elles clignotent deux fois. Je crois que c’est un salut. Un salut de respect." },
+    { id: 'glissade-defi', game: 'glissade', hard: true, need: 100, expr: 'courage', photo: [GL, '300% auto', '82% 90%'],
+      title: "À travers le blizzard", hint: "Gagne les 3 souvenirs de la glissade, puis fais 100 points en mode difficile.",
+      text: "On ne voyait plus rien, juste du blanc partout. J’ai fermé les yeux (un tout petit peu) et {nom} m’a guidé à travers le blizzard. Si un jour on me demande ce que c’est, la confiance, je raconterai cette glissade." },
+    { id: 'paires-defi', game: 'paires', hard: true, need: 180, expr: 'fier', photo: [CH, '280% auto', '50% 55%'],
+      title: "Le grand désordre", hint: "Gagne les 3 souvenirs du sac renversé, puis fais 180 points en mode difficile.",
+      text: "Vingt cartes, des objets qui changeaient de place tout seuls, et le temps qui filait… {nom} a tout remis en ordre. Je crois que même les vieilles pierres ont été impressionnées : j’ai entendu un cristal tinter." },
+
     /* --- l'exploration : tous les endroits du décor d'une zone --- */
     { id: 'explore-1', explore: 1, expr: 'content', photo: [V, 'cover', '50% 50%'],
       title: "Le tour du village", hint: "Regarde tous les endroits du village avec Flocon (le banc, le sapin, les maisons…).",
@@ -72,7 +88,7 @@
       text: "Les bannières, le grand lustre, les cristaux, le grand escalier, la place vide de l’Étoile… {nom} a tout regardé avec ses grands yeux curieux. Le château était bien triste, mais il a eu de la visite. Ça compte, la visite." }
   ];
 
-  // La grande photo finale : dès que les 16 souvenirs sont réunis.
+  // La grande photo finale : dès que les 20 souvenirs sont réunis (défis du mode difficile compris).
   // photoAvant : le décor tant que l'Étoile n'est pas reconstituée (pour ne rien dévoiler du château illuminé).
   // photo : le décor de fond (pour mettre une vraie photo à la place, remplace-le par son chemin, ex. "decor-photo-finale.webp",
   //         et mets flocon: false pour ne pas superposer Flocon dessus).
@@ -81,6 +97,6 @@
     photo: ['decor-chateau_apres.webp', '185% auto', '50% 0%'],
     photoAvant: ['decor-zone1_J6.webp', '190% auto', '52% 30%'],
     title: "Nous deux", caption: "Flocon & {nom} · Hiver de l’Étoile",
-    text: "Seize souvenirs. Je les ai tous relus, au moins trois fois chacun. Il ne manquait qu’une chose : une photo de nous deux. Alors j’ai attendu la plus jolie lumière de l’hiver, et clic… Regarde : c’est nous. Le plus grand aventurier de ma catégorie… et la meilleure amie de toutes les catégories."
+    text: "Vingt souvenirs. Je les ai tous relus, au moins trois fois chacun (surtout ceux du mode difficile : j’ai encore des frissons). Il ne manquait qu’une chose : une photo de nous deux. Alors j’ai attendu la plus jolie lumière de l’hiver, et clic… Regarde : c’est nous. Le plus grand aventurier de ma catégorie… et la meilleure amie de toutes les catégories."
   };
 })();

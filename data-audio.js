@@ -21,7 +21,10 @@ Game.data.audio = {
   },
   puzzle: "son-enigme.mp3",   // musique des phases d'énigme (fondu depuis / vers la musique du lieu)
   brainstorm: "son-grand-point.mp3", // musique du grand point avec Flocon (avant le jour 24)
-  minigame: "son-mini-jeu.mp3", // musique des mini-jeux de Flocon (fondu depuis / vers la musique du lieu)
+  minigame: "son-mini-jeu.mp3", // musique des mini-jeux en mode classique (les quatre jeux ; fondu depuis / vers la musique du lieu)
+  minigames: {                  // une musique à part pour… (sinon : « minigame » ci-dessus)
+    difficile: "son-mini-jeu-difficile.mp3"   // … le mode difficile (les quatre jeux)
+  },
   music: null,      // ex. "son-ambiance-noel.mp3"  (boucle, repli)
   finale: null,     // ex. "son-final-magique.mp3"
   sfx: {            // ex. click: "son-click.mp3"  (null = bruitage synthétisé)

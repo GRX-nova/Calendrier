@@ -121,6 +121,7 @@
     if (key === 'music') return c.music || null;
     if (key === 'enigme') return c.puzzle || null;
     if (key === 'minijeu') return c.minigame || null;
+    if (key.startsWith('minijeu:')) return (c.minigames || {})[key.slice(8)] || null;   // (une musique à part : le mode difficile ; sinon → « minijeu »)
     if (key === 'grandpoint') return c.brainstorm || null;
     return (c.zones || {})[key] || null;
   }
@@ -140,7 +141,7 @@
   function wantedTrack() {
     if (finaleMode) { const f = getTrack('finale'); if (f) return f; }
     if (bsMode) { const b = getTrack('grandpoint'); if (b) return b; }     // (pendant le grand point avec Flocon)
-    if (gameMode) { const m = getTrack('minijeu'); if (m) return m; }     // (pendant un mini-jeu de Flocon)
+    if (gameMode) { const m = getTrack('minijeu:' + gameMode) || getTrack('minijeu'); if (m) return m; }     // (pendant un mini-jeu de Flocon)
     if (puzzleMode) { const p = getTrack('enigme'); if (p) return p; }   // (pendant une énigme : sa musique à elle, puis retour au fondu vers celle du lieu)
     return getTrack(sceneKey) || getTrack(String(sceneKey || '').replace(/_apres$/, '')) || getTrack('music');
   }
@@ -289,11 +290,13 @@
       if (on) { const t = getTrack('grandpoint'); if (t && t.fade === 0) { try { t.el.currentTime = 0; } catch (e) { /* ok */ } } }
       sync();
     },
-    /** Musique des mini-jeux (data/audio.js → minigame) : elle repart du début à chaque ouverture du jeu. */
-    minigame(on) {
-      on = !!on; if (on === gameMode) return;
-      gameMode = on;
-      if (on) { const t = getTrack('minijeu'); if (t && t.fade === 0) { try { t.el.currentTime = 0; } catch (e) { /* ok */ } } }
+    /** Musique des mini-jeux (data/audio.js → minigames) : minigame('friandises'), minigame('difficile')… ou minigame(false).
+        Elle repart du début à chaque fois. */
+    minigame(key) {
+      key = key ? (key === true ? 'friandises' : String(key)) : false;
+      if (key === gameMode) return;
+      gameMode = key;
+      if (key) { const t = getTrack('minijeu:' + key) || getTrack('minijeu'); if (t && t.fade === 0) { try { t.el.currentTime = 0; } catch (e) { /* ok */ } } }
       sync();
     },
     /** Une note de cloche (mini-jeux) : fréquence en Hz, durée en secondes. */

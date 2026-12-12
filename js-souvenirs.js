@@ -1,7 +1,7 @@
 /* ==========================================================================
    SOUVENIRS — l'album de Flocon (data/souvenirs.js).
    • afterGame(jeu, score) / afterDecor(zone, endroit) : débloquent les souvenirs gagnés.
-   • checkFinal() : la grande photo, quand les 16 sont réunis et que l'Étoile est reconstituée.
+   • checkFinal() : la grande photo, quand tous les souvenirs sont réunis (20, défis du mode difficile compris).
    • show(liste) : présente les nouveaux souvenirs (une page à lire, puis rangée dans l'album).
    • albumTab() : l'onglet « Souvenirs » du Journal.
    Sauvegarde : S.souvenirs = { [id]: { at, score } }, S.decorSeen = { [endroit]: true }.
@@ -37,10 +37,16 @@
     return true;
   }
 
-  /** Fin d'une partie : les souvenirs de ce jeu atteints par ce score. */
-  function afterGame(game, score) {
+  /** Le mode difficile d'un jeu est ouvert quand tous ses souvenirs « normaux » sont dans l'album. */
+  function hardOpen(game) {
+    const mine = list().filter((y) => y.game === game && !y.hard);
+    return mine.length > 0 && mine.every((y) => has(y.id));
+  }
+
+  /** Fin d'une partie : les souvenirs de ce jeu atteints par ce score (hard : partie en mode difficile). */
+  function afterGame(game, score, hard) {
     // un seul souvenir par partie : le premier pas encore gagné que ce score permet d'obtenir
-    const x = list().find((y) => y.game === game && !has(y.id) && (!y.need || score >= y.need));
+    const x = list().find((y) => y.game === game && !!y.hard === !!hard && !has(y.id) && (!y.need || score >= y.need));
     const out = x && grant(x.id, { score }) ? [x] : [];
     return out.concat(checkFinal());
   }
@@ -58,7 +64,7 @@
     return out.concat(checkFinal());
   }
 
-  /** La grande photo : dès que les 16 souvenirs sont réunis. */
+  /** La grande photo : dès que tous les souvenirs sont réunis (jeux, défis du mode difficile, balades). */
   function checkFinal() {
     const f = G.data.souvenirFinal;
     if (!f || has('final')) return [];
@@ -161,6 +167,7 @@
   function stampOf(x) {
     if (x.id === 'final') return '';
     if (x.explore) return 'Exploration';
+    if (x.hard) return `❄ ${x.need} points`;
     if (!x.need) return '1re partie';
     return `${x.need} points`;
   }
@@ -182,7 +189,7 @@
     const cap = h('figcaption', null,
       h('strong', { html: G.rich(got ? (x.caption && o.big ? x.caption : x.title) : '???') }),
       h('small', null, got ? (rec && rec.at ? G.fmtDate(rec.at) : '') : unknown ? "Un endroit que vous n’avez pas encore découvert…" : x.hint || ''));
-    const fig = h('figure', { class: 'sv-pola' + (got ? '' : ' locked') + (o.big ? ' big' : '') + (x.id === 'final' ? ' final' : '') }, shot, cap,
+    const fig = h('figure', { class: 'sv-pola' + (got ? '' : ' locked') + (x.hard ? ' hard' : '') + (o.big ? ' big' : '') + (x.id === 'final' ? ' final' : '') }, shot, cap,
       got && stampOf(x) ? h('span', { class: 'sv-stamp' }, stampOf(x)) : null);
     return fig;
   }
@@ -242,10 +249,11 @@
         ? h('button', { class: 'sv-card', 'aria-label': 'Souvenir : ' + G.plain(x.title), onclick: () => read(x) }, photo(x))
         : h('div', { class: 'sv-card', 'aria-label': 'Souvenir à découvrir' }, photo(x)))));
     wrap.append(
-      section('Les jeux avec Flocon', all.filter((x) => x.game)),
+      section('Les jeux avec Flocon', all.filter((x) => x.game && !x.hard)),
+      section('Les défis du mode difficile ❄', all.filter((x) => x.game && x.hard)),
       section('Les balades', all.filter((x) => x.explore)));
     return wrap;
   }
 
-  G.souvenirs = { afterGame, afterDecor, checkFinal, show, read, albumTab, takePhoto, count, total: () => list().length };
+  G.souvenirs = { afterGame, afterDecor, checkFinal, hardOpen, show, read, albumTab, takePhoto, count, total: () => list().length };
 })();

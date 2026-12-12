@@ -3,7 +3,7 @@
    (et dans l'inventaire). Chaque phrase = { t: texte, e: expression }.
 
    Elles sont rangées par situation :
-     idle     : quand on prend son temps dans un lieu (Noël, magie, pensées spontanées)
+     idle     : quand on prend son temps dans un lieu, ou quand on touche Flocon (Noël, magie, pensées spontanées)
      map      : quand on ouvre la carte du royaume (l'aventurier autoproclamé)
      bag      : quand on fouille dans le sac (curiosité et maladresse)
      danger   : dans les zones dangereuses (peur et courage — voir `danger: true` dans data/zones.js)
@@ -36,7 +36,22 @@
       p("Je viens de penser à quelque chose de très important… J'ai oublié quoi.", 'surpris'),
       p("Tu crois que les sapins discutent entre eux quand personne ne les regarde ?", 'malicieux'),
       p("J'espère qu'on trouvera du chocolat chaud après cette aventure. C'est une question de survie.", 'impatient'),
-      p("C'est étrange… Je crois que je commence à aimer les aventures encore plus que les décorations de Noël.", 'emerveille')
+      p("C'est étrange… Je crois que je commence à aimer les aventures encore plus que les décorations de Noël.", 'emerveille'),
+      p("Tu savais que deux flocons n'ont jamais exactement la même forme ? Moi non plus, je ne suis pas comme les autres.", 'fier'),
+      p("Si je reste immobile assez longtemps, tu crois qu'un oiseau va se poser sur ma tête ?", 'serein'),
+      p("J'ai essayé de compter les étoiles hier soir. Je me suis arrêté à trois. Il y avait un nuage.", 'decu'),
+      p("Les guirlandes clignotent… Tu crois qu'elles se parlent en code secret ?", 'malicieux'),
+      p("Un jour, je ferai une bataille de boules de neige. Mais sans les boules de neige. Ça me paraît plus prudent.", 'reflechit'),
+      p("Le chocolat chaud, c'est comme un câlin qu'on peut boire. Sauf pour moi. Moi, je fondrais.", 'triste'),
+      p("Tu entends ? C'est le silence de la neige. C'est mon bruit préféré.", 'serein'),
+      p("Je me demande ce que font les rennes pendant leurs vacances. Ils vont à la plage ?", 'reflexion'),
+      p("J'ai un secret : parfois, je fais semblant de dormir pour écouter les histoires des autres.", 'malicieux'),
+      p("Est-ce qu'un bonhomme de neige a le droit d'écrire au Père Noël ? Je vais lui écrire, au cas où.", 'determine'),
+      p("Si on m'accrochait une guirlande, je deviendrais un sapin ? Un tout petit sapin qui marche.", 'rire'),
+      p("J'ai trouvé ma couleur préférée : le blanc. Ou le doré. Ou le rouge des guirlandes. Bon, j'en ai trois.", 'content'),
+      p("Quand il neige, j'ai l'impression que le ciel m'envoie plein de petits cousins.", 'emerveille'),
+      p("Tu sais ce que je préfère dans une aventure ? Le moment où on se dit « on a réussi ! ». Et aussi le goûter.", 'content'),
+      p("Psst… Tu crois que les bougies ont peur du noir ? Ce serait un peu bizarre, non ?", 'reflechit')
     ],
 
     /* ---------- Carte du royaume : l'aventurier autoproclamé (11–20) ---------- */
@@ -50,7 +65,15 @@
       p("Tu crois que je pourrais avoir une statue un jour ? Une toute petite, peut-être.", 'conquete'),
       p("Je n'ai jamais été perdu ! J'ai simplement exploré une direction inattendue.", 'malicieux'),
       p("Une mission dangereuse ? Parfait ! …Elle est vraiment dangereuse ?", 'determine'),
-      p("Je me demande si les grands aventuriers ont toujours froid aux pieds.", 'reflexion')
+      p("Je me demande si les grands aventuriers ont toujours froid aux pieds.", 'reflexion'),
+      p("Sur cette carte, je suis un tout petit point. Mais un point très courageux.", 'fier'),
+      p("Je trace le chemin avec mon doigt… Ah, je n'ai pas de doigt. Avec mon bras, alors.", 'guide'),
+      p("Les cartes, c'est magique : on voit tout le royaume sans avoir froid aux pieds.", 'emerveille'),
+      p("Une boussole ? Pas besoin. Mon nez pointe toujours vers l'aventure.", 'conquete'),
+      p("Je propose qu'on dessine un petit bonhomme de neige partout où on est passés. Pour l'Histoire.", 'malicieux'),
+      p("Plus j'explore, plus le monde a l'air grand. Ou alors c'est moi qui rétrécis ?", 'reflexion'),
+      p("Un vrai aventurier ne demande jamais son chemin. Mais il regarde beaucoup la carte. Beaucoup, beaucoup.", 'cherche'),
+      p("Prochaine destination : par là ! …Ou par là. On a le temps de choisir.", 'explore')
     ],
 
     /* ---------- Inventaire : curiosité et maladresse (21–30) ---------- */
@@ -64,7 +87,15 @@
       p("Je me demande si je peux grimper là-dessus. …Oui. Oui, je peux.", 'escalade'),
       p("J'avais une idée géniale il y a deux secondes. Elle a dû glisser dans la neige.", 'decu'),
       p("Ne bouge pas ! Je vais examiner ce mystérieux objet. Avec mes yeux. De très près.", 'cherche'),
-      p("Est-ce que tu crois qu'un bonhomme de neige peut avoir le vertige ? Je demande pour un ami.", 'cachette')
+      p("Est-ce que tu crois qu'un bonhomme de neige peut avoir le vertige ? Je demande pour un ami.", 'cachette'),
+      p("Je crois qu'il y a un trou dans ce sac. Ah non, c'était ma tête.", 'surpris'),
+      p("Si je range tout par couleur, ça compte comme du rangement ?", 'reflechit'),
+      p("Chaque objet de ce sac a une histoire. Et moi, j'adore les histoires.", 'content'),
+      p("Il y a un objet qui me regarde. Ou alors c'est moi qui le regarde. On se regarde.", 'cherche'),
+      p("Je vais tout sortir et tout remettre. Juste pour vérifier. Encore une fois.", 'impatient'),
+      p("Hmm, ça sent le pain d'épices là-dedans. Tu caches des biscuits ?", 'malicieux'),
+      p("Attention, c'est fragile ! …Enfin, je crois. Tout a l'air fragile quand on est fait de neige.", 'peur'),
+      p("Ce sac est magique : plus on fouille dedans, plus on retrouve de souvenirs.", 'emerveille')
     ],
 
     /* ---------- Zones dangereuses : peur et courage (31–40) ---------- */
@@ -78,7 +109,15 @@
       p("Le courage, c'est ne pas avoir peur… ou avancer même quand on a peur. Je préfère la deuxième définition.", 'determine'),
       p("Je protégerai le royaume ! Même si je dois… demander un peu d'aide.", 'courage'),
       p("Ce n'est pas la peur qui me fait trembler. C'est le froid. Et peut-être un peu la peur.", 'peur'),
-      p("Un grand aventurier ne recule jamais ! Sauf pour prendre un peu d'élan.", 'determine')
+      p("Un grand aventurier ne recule jamais ! Sauf pour prendre un peu d'élan.", 'determine'),
+      p("Reste près de moi. Ou plutôt… je reste près de toi. C'est pareil, mais en plus sûr.", 'cachette'),
+      p("J'ai mis mon air le plus féroce. Tu le vois ? C'est celui-là.", 'enerve'),
+      p("Si quelque chose bouge dans l'ombre, on fait comme si on ne l'avait pas vu. C'est une technique d'aventurier.", 'peur'),
+      p("Je compte jusqu'à trois et j'avance. Un… deux… deux et demi…", 'determine'),
+      p("Mon cœur de neige bat très fort. C'est l'excitation. Sûrement.", 'peur'),
+      p("Un aventurier a toujours un plan. Le mien, c'est toi.", 'courage'),
+      p("On avance doucement, on regarde bien partout, et si ça craque… on court. Voilà le plan.", 'guide'),
+      p("Tout va bien. Tout va très bien. Je dis ça surtout pour moi.", 'cachette')
     ],
 
     /* ---------- Après un chapitre : moments de progression, plus chaleureux ---------- */

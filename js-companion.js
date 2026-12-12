@@ -1,6 +1,7 @@
 /* ==========================================================================
    COMPAGNON — Flocon, dans un coin de l'écran.
-   • On le touche : petite bulle qui dit ce qu'on doit faire, puis où on en est, puis une petite pensée.
+   • On le touche : petite bulle qui dit ce qu'on doit faire, puis où on en est, puis une petite pensée à chaque nouvelle touche
+     (après 30 s sans le toucher, il recommence par l'objectif).
      (Ce n'est pas un dialogue : juste une bulle discrète, qui disparaît toute seule.)
    • Il parle aussi tout seul, de temps en temps, avec les phrases de data/phrases.js :
        carte du royaume → « l'aventurier autoproclamé »   · sac → « curiosité et maladresse »
@@ -112,7 +113,7 @@
     const now = Date.now();
     if (now - lastTap > 30000) tapStep = 0;
     lastTap = now;
-    const step = tapStep++ % 3;
+    const step = tapStep++;                     // 1re touche : l'objectif · 2e : où on en est · ensuite : une petite phrase à chaque touche
     if (step === 0) { const o = objective(); say(o.text, o.expr, { ms: 9000 + o.text.length * 45 }); }
     else if (step === 1) { const o = progressText(); say(o.text, o.expr, { ms: 7000 + o.text.length * 45 }); }
     else { const p = pick(context()); say(p.t, p.e); }
