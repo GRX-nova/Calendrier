@@ -60,17 +60,17 @@
       text: "Toute notre aventure était étalée sur les marches, et {nom} se souvenait de chaque objet, de chaque jour. Moi aussi, je m’en souviens. Et je m’en souviendrai toujours." },
 
     /* --- les défis du mode difficile (un par mini-jeu) --- */
-    { id: 'friandises-defi', game: 'friandises', hard: true, need: 130, expr: 'determine', photo: [V, '340% auto', '0% 74%'],
-      title: "Plus fort que le vent", hint: "Gagne les 3 souvenirs du stand de friandises, puis fais 130 points en mode difficile.",
+    { id: 'friandises-defi', game: 'friandises', hard: true, need: 350, expr: 'determine', photo: [V, '340% auto', '0% 74%'],
+      title: "Plus fort que le vent", hint: "Gagne les 3 souvenirs du stand de friandises, puis fais 350 points en mode difficile.",
       text: "Le vent soufflait, le charbon pleuvait, et {nom} n’a rien lâché. Mme Cannelle dit qu’on a battu le record du stand. Moi, je dis qu’on a surtout battu le vent. Il boude encore." },
-    { id: 'lucioles-defi', game: 'lucioles', hard: true, need: 22, expr: 'malicieux', photo: [FO, '300% auto', '72% 84%'],
-      title: "Plus rapides que les farceuses", hint: "Gagne les 3 souvenirs des lucioles, puis fais 22 points en mode difficile.",
+    { id: 'lucioles-defi', game: 'lucioles', hard: true, need: 40, expr: 'malicieux', photo: [FO, '300% auto', '72% 84%'],
+      title: "Plus rapides que les farceuses", hint: "Gagne les 3 souvenirs des lucioles, puis fais 40 points en mode difficile.",
       text: "Les lucioles farceuses ont tout essayé : clignoter, zigzaguer, se cacher derrière le houx. Mais {nom} les a toutes vues. Depuis, quand elles nous croisent, elles clignotent deux fois. Je crois que c’est un salut. Un salut de respect." },
-    { id: 'glissade-defi', game: 'glissade', hard: true, need: 100, expr: 'courage', photo: [GL, '300% auto', '82% 90%'],
-      title: "À travers le blizzard", hint: "Gagne les 3 souvenirs de la glissade, puis fais 100 points en mode difficile.",
+    { id: 'glissade-defi', game: 'glissade', hard: true, need: 150, expr: 'courage', photo: [GL, '300% auto', '82% 90%'],
+      title: "À travers le blizzard", hint: "Gagne les 3 souvenirs de la glissade, puis fais 150 points en mode difficile.",
       text: "On ne voyait plus rien, juste du blanc partout. J’ai fermé les yeux (un tout petit peu) et {nom} m’a guidé à travers le blizzard. Si un jour on me demande ce que c’est, la confiance, je raconterai cette glissade." },
-    { id: 'paires-defi', game: 'paires', hard: true, need: 180, expr: 'fier', photo: [CH, '280% auto', '50% 55%'],
-      title: "Le grand désordre", hint: "Gagne les 3 souvenirs du sac renversé, puis fais 180 points en mode difficile.",
+    { id: 'paires-defi', game: 'paires', hard: true, need: 200, expr: 'fier', photo: [CH, '280% auto', '50% 55%'],
+      title: "Le grand désordre", hint: "Gagne les 3 souvenirs du sac renversé, puis fais 200 points en mode difficile.",
       text: "Vingt cartes, des objets qui changeaient de place tout seuls, et le temps qui filait… {nom} a tout remis en ordre. Je crois que même les vieilles pierres ont été impressionnées : j’ai entendu un cristal tinter." },
 
     /* --- l'exploration : tous les endroits du décor d'une zone --- */

@@ -350,7 +350,7 @@
         ],
         intro: "Mme Cannelle a ressorti sa grande fournée… mais le vent d’hiver s’est levé ! Ça tombe plus vite, ça tombe de travers, et il y a encore plus de charbon. Moi, je suis prêt. Mon ventre aussi.",
         howto: "Tout tombe **plus vite**, et le **vent** pousse les friandises sur le côté (regarde la flèche en haut).\n**Biscuit** +1 · **sucre d’orge** +3 · **flocon doré** +10 !\nCette fois, **2 morceaux de charbon** suffisent pour perdre.",
-        tiers: [40, 80, 130],
+        tiers: [100, 220, 350],
         msg: {
           zero: [['triste', "Le vent a tout emporté… même mon courage. On réessaie ?"]],
           low: [['determine', "Pas facile, hein ? Le vent triche, j’en suis sûr."], ['rire', "J’ai attrapé un biscuit avec le nez. Ça compte ?"]],
@@ -455,7 +455,7 @@
         ],
         intro: "Les lucioles ont invité leurs cousines farceuses. Elles vont plus vite, elles s’éteignent plus tôt… et elles adorent quand on tape à côté !",
         howto: "Les lucioles sont **plus rapides** et s’éteignent **plus vite**.\n**Luciole** +1 · **dorée** +3 · **bleue** (toute petite et rapide) **+5**.\n**Houx** −3, et chaque **tape dans le vide** : −1 ! Tu as **30 secondes**.",
-        tiers: [8, 15, 22],
+        tiers: [12, 25, 40],
         msg: {
           zero: [['decu', "Elles nous ont bien eus, les farceuses ! On retente ?"]],
           low: [['rire', "Elles clignotent de rire, là. On va leur montrer !"], ['content', "Quelques farceuses attrapées ! Elles n’en reviennent pas."]],
@@ -561,7 +561,7 @@
         ],
         intro: "Le blizzard s’est levé sur le lac… On ne voit presque plus rien devant ! Je vais très vite, alors guide-moi bien, {nom}. Je compte sur toi. Beaucoup.",
         howto: "On démarre **plus vite**, et le **brouillard** cache le haut du lac : les obstacles apparaissent au dernier moment !\nSouvent **deux obstacles** à la fois.\n**Flocon** +5 · **flocon doré** +15.",
-        tiers: [30, 60, 100],
+        tiers: [40, 90, 150],
         msg: {
           zero: [['echec', "Boum… Ce rocher était caché dans le brouillard. Il l’a fait exprès."]],
           low: [['peur', "On ne voyait rien ! Mais on a glissé un bon moment."], ['rire', "J’ai la tête qui tourne et le nez gelé. On recommence ?"]],
@@ -673,7 +673,7 @@
         ],
         intro: "Oh non… Cette fois, j’ai renversé le sac ET je l’ai secoué. Il y a plus de cartes, et certaines n’arrêtent pas de bouger ! Tu m’aides ?",
         howto: "**20 cartes** (10 paires) et **60 secondes**.\nPaire : **+10**, et **+5** de plus à chaque paire d’affilée. Erreur : **−3**.\nToutes les **3 erreurs**, deux cartes cachées **échangent leur place** !\nTout le plateau réussi : **+30**.",
-        tiers: [60, 120, 180],
+        tiers: [60, 130, 200],
         msg: {
           zero: [['reflechit', "Ces cartes ont la bougeotte… On recommence doucement ?"]],
           low: [['content', "Pas mal, avec toutes ces cartes qui bougent !"], ['malicieux', "J’ai vu une carte changer de place. Elle m’a même fait un clin d’œil."]],
