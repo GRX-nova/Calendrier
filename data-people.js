@@ -132,7 +132,7 @@ Game.data.people = [
     { day: 24, when: 'intro', text: "Trois choses ont été retirées au royaume : la vérité, ses souvenirs, et le droit de choisir son chemin. Tu les as retrouvées." },
     { day: 24, when: 'puzzle', text: "L'Étoile ne peut pas être reconstruite avec la seule magie de ce royaume : il lui manque encore une lumière, une lumière qui vient de l'extérieur." },
     { day: 24, when: 'end', text: "Il ne demande ni pardon, ni couronne, ni retour à ce qu'il était. Il veut seulement que les habitants sachent pourquoi l'Étoile a été brisée : elle allait dévorer ce qu'elle devait protéger." },
-    { day: 24, when: 'end', text: "Il ne demande pas qu'on punisse Aldric et les autres Anciens : seulement que plus jamais une seule voix n'écrive l'histoire à la place de tous." },
+    { day: 24, when: 'end', text: "Il ne demande pas qu'on punisse qui que ce soit : seulement que plus jamais une seule voix n'écrive l'histoire à la place de tous." },
     { day: 24, when: 'end', text: "Il aurait dû parler plus tôt, trouver un autre moyen. « La magie ne se sauve pas en la possédant. Elle se sauve en la partageant. »" }
   ] },
 

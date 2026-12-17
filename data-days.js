@@ -1055,12 +1055,16 @@
           N("La coquille se met à vibrer. Une voix grave s’en échappe, presque étouffée."),
           P("Voix dans la coquille", "« …alors je ferai ce que vous refusez de faire… »"),
           F('surpris', "Cette voix…"),
-          F('reflexion', "Elle garde les paroles prononcées près d’elle. Si nous remettons les échos dans le bon ordre, nous pourrons peut-être entendre toute la séance.")
+          F('reflexion', "Elle garde les paroles prononcées près d’elle. Si nous remettons les échos dans le bon ordre, nous pourrons peut-être entendre toute la séance."),
+          F('surpris', "Attends, attends, attends !"),
+          F('malicieux', "Avant d’écouter la suite, on fait un jeu : chacun devine ce qui s’est passé à cette séance. Moi, j’ai déjà mon idée… mais je ne te la dis pas, sinon tu vas copier."),
+          { ask: 'seance' }
         ]
       },
       puzzle: 'p17',
       outro: [
         F('triste', "Alors c’est ça, la vérité…"),
+        { recall: 'seance' },
         F('reflexion', "Quatre contre un. Puis ils ont modifié les chroniques pour faire croire que le Veilleur était le coupable."),
         F('determine', "Ils ont pris sa décision, l’ont déformée… et lui ont fait porter toute la faute."),
         F('reflexion', "Il faut le retrouver. Vu le nombre d’indices ici, ça ne m’étonnerait pas qu’il se cache tout près."),
@@ -1181,6 +1185,9 @@
         DOC('prophetie_aldric'),
         F('reflexion', "Alors la prophétie le désignait… simplement parce qu’il l’avait réécrite."),
         Eloi('regret', "La vraie fin, plus personne ne s’en souvient. Aldric y a veillé. Mais lui la connaissait. Et c’est elle qui lui faisait peur : elle ne parlait pas de lui."),
+        F('cherche', "Une fin qui ne parlait pas de lui… Oh ! {nom}, j’ai une idée géniale !"),
+        F('malicieux', "On devine la vraie fin ! Celui qui trouve gagne l’admiration éternelle de l’autre. Et peut-être un biscuit."),
+        { ask: 'prophetie' },
         Eloi('serenite', "Derrière mon portrait se trouve un passage. Il mène au bureau du Cartographe."),
         N("Un panneau coulisse dans le mur. Derrière s’ouvre un couloir étroit : celui que le plan de la tour traçait à l’encre bleue."),
         Eloi('serenite', "Le Cartographe connaissait les routes du royaume. Peut-être que vous trouverez d’autres pistes là-bas.")
@@ -1238,10 +1245,14 @@
       },
       puzzle: 'p20',
       outro: [
+        F('cherche', "Dis, {nom}… Il y a un truc qui me chatouille la neige depuis le début."),
+        F('reflexion', "Pourquoi cacher les éclats dans des endroits aussi différents ? Moi, je les aurais tous cachés sous mon lit. Personne ne regarde jamais sous le lit d’un bonhomme de neige. Bon, je n’ai pas de lit. Mais l’idée est là."),
+        { ask: 'eclats' },
         Brume('gravite', "Vous avez presque rassemblé les vingt-quatre éclats. Mais seuls certains sont de véritables fragments de l’Étoile."),
         F('surpris', "Aaaah, j’ai compris ! Il y a des fragments et des souvenirs ! Alors nous avons cherché les deux ?"),
         Brume('sagesse', "Oui. Les souvenirs protègent les fragments. Et les fragments protègent ce que les souvenirs racontent."),
         Brume('gravite', "Si vous aviez détruit les éclats qui vous semblaient inutiles, vous auriez effacé une partie de l’histoire du royaume."),
+        { recall: 'eclats' },
         F('reflexion', "Je comprends mieux. Il ne fallait pas seulement trouver les morceaux de l’Étoile. Il fallait comprendre pourquoi ils étaient cachés."),
         Nox('loyaute', "Tu as appris à regarder avant de juger. C’est une qualité rare, même chez les corbeaux."),
         F('guide', "Le château a sa propre bibliothèque, juste au-dessus. Si les dernières pages du Veilleur existent encore quelque part, c’est peut-être là.")
@@ -1353,6 +1364,7 @@
       },
       puzzle: 'p22',
       outro: [
+        { recall: 'prophetie' },
         Aurore('espoir', "Tu as retrouvé la prophétie. Le Veilleur avait attendu quelqu’un capable de comprendre ce qu’il n’avait pas réussi à comprendre lui-même."),
         F('fier', "Et moi, je suis l’assistant officiel de la personne plus forte que le Veilleur !"),
         F('malicieux', "Enfin… assistant officiel en période d’essai."),
@@ -1390,6 +1402,9 @@
         ]
       },
       intro: [
+        F('reflechit', "Attends, {nom}… Avant d’ouvrir quoi que ce soit, je repense à la prophétie. « Celui qui saura pourquoi elle brille »…"),
+        F('cherche', "Moi, je croyais qu’une étoile brillait parce que c’est son travail. Comme moi : mon travail, c’est d’être mignon."),
+        { ask: 'brille' },
         N("Dame Brume sort de l’ombre de la cheminée, comme si elle avait toujours été là."),
         Brume('sagesse', "Chaque boîte contient une chose que le royaume avait oubliée."),
         F('reflexion', "Pourquoi les avoir enfermées ?"),
@@ -1421,6 +1436,7 @@
         F('reflexion', "Ce n’est pas seulement une Étoile qu’on essaie de réparer. C’est tout le royaume."),
         Brume('sagesse', "Alors tu sais déjà ce que le Veilleur voulait que tu saches."),
         Brume('espoir', "L’Étoile était devenue trop puissante parce qu’elle gardait tout pour elle. La nouvelle magie devra circuler entre les habitants."),
+        { recall: 'brille' },
         F('determine', "Il ne reste plus qu’un lieu : le cœur du château."),
         F('serein', "Allons-y ensemble. On a traversé le village, la forêt, les montagnes et le château. On ne va pas s’arrêter maintenant.")
       ]
@@ -1430,7 +1446,7 @@
       zone: 4, title: "Le cœur du château", finale: true,
       scene: "lieu-j24-salle.webp", sceneSolved: "lieu-j24-salle-emblemes.webp", sceneLocked: "lieu-j24-salle.webp",
       goal: "Placer tes trois objets dans le mécanisme final et redonner vie à l'Étoile.",
-      summary: "Au cœur du château, {nom} place dans le mécanisme final la vérité, la mémoire et le choix. Les vingt-quatre éclats se mêlent aux souvenirs du Cœur de Noël : l'Étoile renaît, nouvelle et plus lumineuse. Le Veilleur est innocenté devant tout le royaume, Aldric baisse enfin la tête, Éloi et Maître Givre reconnaissent leur silence, et Flocon décide de rester avec {nom}, dans son monde.",
+      summary: "Au cœur du château, {nom} place dans le mécanisme final la vérité, la mémoire et le choix. Les vingt-quatre éclats se mêlent aux souvenirs du Cœur de Noël : l'Étoile renaît, nouvelle et plus lumineuse. Le Veilleur est innocenté devant tout le royaume, Éloi et Maître Givre reconnaissent leur silence, et Flocon décide de rester avec {nom}, dans son monde.",
       flow: ['intro', 'puzzle', 'gift', 'outro'],
       intro: [
         N("Le sceau du Veilleur ouvre les dernières portes. Elles se referment derrière vous dans un grondement profond."),
@@ -1501,8 +1517,8 @@
         Veilleur.homme('paix', "J’aurais dû parler plus tôt. J’aurais dû trouver un autre moyen. Mais je ne pouvais pas laisser la magie continuer à prendre sans jamais rendre."),
         Givre.spectral('culpabilite', "Et moi, j’aurais dû dire la vérité."),
         Eloi('courage', "Nous avons tous laissé le silence devenir un mensonge."),
-        N("Au dernier rang de la foule, un vieil ours au manteau bleu nuit garde les yeux baissés : Aldric. Les autres Anciens se tiennent près de lui, en silence."),
-        Veilleur.homme('paix', "Je ne demande pas qu’on les punisse. Je demande seulement que plus jamais une seule voix n’écrive l’histoire à la place de tous."),
+        N("Au dernier rang de la foule, un vieil ours à l’écharpe bleu nuit garde les yeux baissés."),
+        Veilleur.homme('paix', "Je ne demande pas qu’on punisse qui que ce soit. Je demande seulement que plus jamais une seule voix n’écrive l’histoire à la place de tous."),
         N("Les habitants comprennent enfin. Le Veilleur n’était pas leur ennemi. Il avait tenté de sauver leur royaume, au prix de sa propre réputation."),
         F('serein', "Tu vois ? La vérité finit toujours par retrouver son chemin."),
         F('malicieux', "Même si elle doit passer par un village, une forêt, une montagne, un château et beaucoup trop d’escaliers."),
@@ -1604,5 +1620,101 @@
       "La magie ne disparaît jamais vraiment.",
       "Elle continue de briller dans les souvenirs que l’on partage."
     ]
+  };
+})();
+
+/* ==========================================================================
+   « ET TOI, QU'EN PENSES-TU ? » — avant les grandes révélations, Flocon demande à l'aventurière
+   ce qu'elle en pense. Elle écrit son idée (ou « je ne sais pas encore ») ; Flocon réagit,
+   puis, après la révélation, il lui rappelle ce qu'elle pensait et réagit selon sa réponse (tiers : mots-clés). Tout est gardé dans le Journal → « Mes théories ».
+   Dans les chapitres (data/days.js) :  { ask: 'id' } = la question · { recall: 'id' } = le rappel après la révélation.
+   {idee} = ce qu'elle a écrit. q = la question (affichée dans la fenêtre), truth = ce qu'on a découvert (le Journal, après le rappel).
+   ========================================================================== */
+(function () {
+  /* Pour chaque question :
+     q          la question (dans la fenêtre « Et toi, qu'en penses-tu ? »)
+     thanks     la réaction de Flocon juste après sa réponse (thanksNone : si elle ne sait pas encore)
+     recallIntro  le rappel de son idée, après la révélation ({idee} = ce qu'elle a écrit)
+     tiers      la réaction de Flocon selon sa réponse : la première dont un mot-clé apparaît dans son idée
+                (mots-clés sans accents ni majuscules : « protég » s'écrit « proteg »)
+     recallOther  si aucun mot-clé ne correspond · recallNone : si elle ne savait pas
+     truth      ce qu'on a découvert (le Journal → Mes théories, une fois la réponse connue) */
+  Game.data.theories = {
+    seance: {
+      day: 17, title: "La séance du Conseil",
+      q: "Cette nuit-là, le Veilleur et les Anciens se sont réunis en secret. D’après toi, qu’est-ce qui s’est dit ? Qui a décidé quoi ?",
+      thanks: [['emerveille', "Ooooh… Intéressant. Très, très intéressant."], ['malicieux', "Je ne dis rien. Je ne fais aucune tête. Regarde : aucune tête. Allez, on écoute les échos !"]],
+      thanksNone: [['rire', "Moi non plus, en vrai, je n’avais pas d’idée. Je faisais semblant."], ['determine', "Allez, on écoute ce que la grotte a à nous raconter !"]],
+      recallIntro: [['reflexion', "Tout à l’heure, tu pensais : « {idee} »."]],
+      tiers: [
+        { keys: ['averti', 'avertir', 'preven', 'danger', 'refus', 'ecout', 'vot', 'quatre', 'seul', 'falsifi', 'mensonge', 'menti', 'accus', 'coupable', 'reecri', 'chronique', 'archive'],
+          lines: [['emerveille', "Mais… tu l’avais deviné ! Comment tu as fait ?! Tu parles aux grottes en secret ?"],
+                  ['fier', "Je le savais : j’ai la meilleure partenaire du royaume. Bon, c’est plutôt toi qui m’as choisi. Bref : on est géniaux."]] },
+        { keys: ['aldric', 'conseil', 'ancien', 'decid', 'disput', 'pouvoir', 'chef', 'veilleur'],
+          lines: [['content', "Tu n’étais pas loin du tout ! Il ne te manquait qu’un petit morceau de l’histoire."],
+                  ['malicieux', "Moi, j’avais parié qu’ils se disputaient le dernier biscuit. J’étais beaucoup plus loin que toi."]] }
+      ],
+      recallOther: [['rire', "Bon… On s’est fait avoir tous les deux ! Moi, j’avais parié qu’ils se disputaient le dernier biscuit."],
+                    ['serein', "Mais c’est normal : quelqu’un a tout fait pour cacher la vérité. Et toi, tu viens de la retrouver."]],
+      recallNone: [['triste', "Tout à l’heure, tu ne savais pas quoi penser de cette séance. Moi non plus… Et maintenant qu’on sait, j’aurais presque préféré que ce soit moins triste."]],
+      truth: "Le Veilleur a averti les Anciens que l’Étoile devenait dangereuse. Quatre ont refusé de l’écouter, un seul l’a soutenu. Aldric a promis que « l’histoire retiendrait ce qu’il faut »… et les archives ont été falsifiées pour faire croire que le Veilleur était le coupable."
+    },
+    prophetie: {
+      day: 19, title: "La vraie fin de la prophétie",
+      q: "« L’Étoile ne sera pas restaurée par celui qui la garde, mais par… » Par qui, à ton avis ? Qu’est-ce que la vraie fin pouvait bien dire, pour qu’Aldric en ait si peur ?",
+      thanks: [['fier', "Je l’écris tout de suite dans notre carnet de théories. En lettres d’or. Enfin… en lettres de neige."]],
+      thanksNone: [['reflechit', "Moi, je dirais « …par celui qui a le plus de biscuits ». Non ? Bon. On verra bien."]],
+      recallIntro: [['reflexion', "Au balcon des Ancêtres, toi, tu pensais que la vraie fin disait : « {idee} »."]],
+      tiers: [
+        { keys: ['brill', 'pourquoi', 'comprend', 'saura', 'sait', 'savoir', 'connai'],
+          lines: [['emerveille', "Tu avais trouvé ! Presque mot pour mot ! Je suis très impressionné. Et un tout petit peu jaloux."],
+                  ['fier', "Moi, j’avais parié sur « …par celui qui a le plus de biscuits ». On n’en parle plus jamais."]] },
+        { keys: ['lumi', 'autre monde', 'ailleurs', 'pas d\'ici', 'pas d’ici', 'etrang', 'enfant', 'fille', 'humain', 'laura', 'coeur', 'amour', 'partag', 'gentil', 'bon coeur', 'noel'],
+          lines: [['content', "Tu tournais tout autour ! Il ne manquait presque rien."],
+                  ['malicieux', "Moi, j’avais parié sur « …par celui qui a le plus de biscuits ». J’étais beaucoup, beaucoup plus loin."]] }
+      ],
+      recallOther: [['rire', "Pas tout à fait… Mais moi, j’avais parié sur « …par celui qui a le plus de biscuits ». Alors tu restes la championne des devinettes."],
+                    ['serein', "Et puis, les prophéties sont faites exprès pour être difficiles à deviner. Sinon, ce serait juste des phrases."]],
+      recallNone: [['rire', "Au balcon des Ancêtres, on n’avait aucune idée de la vraie fin… Moi, j’avais parié sur les biscuits. Ne me demande pas pourquoi."]],
+      truth: "« L’Étoile ne sera pas restaurée par celui qui la garde, mais par celui qui saura pourquoi elle brille. » Aldric l’avait fait effacer : la vraie prophétie ne le désignait pas."
+    },
+    eclats: {
+      day: 20, title: "Le secret des éclats",
+      q: "Le Veilleur a caché les éclats aux quatre coins du royaume, au lieu de les garder avec lui. Pourquoi, d’après toi ?",
+      thanks: [['emerveille', "Hmm ! Ça se tient…"], ['attend', "Chut ! Dame Brume va parler. On va savoir !"]],
+      thanksNone: [['serein', "C’est un vrai mystère, hein ? Chut ! Dame Brume va parler."]],
+      recallIntro: [['reflexion', "Tout à l’heure, tu pensais : « {idee} »."]],
+      tiers: [
+        { keys: ['souvenir', 'memoire', 'histoire', 'passe', 'raconte'],
+          lines: [['emerveille', "Tu avais senti qu’il y avait des souvenirs là-dedans ! Mais comment tu fais ?!"],
+                  ['fier', "Je crois que ton instinct est encore plus extraordinaire que le mien. Et pourtant, le mien est très extraordinaire."]] },
+        { keys: ['proteg', 'cach', 'securi', 'vol', 'trouv', 'aldric', 'conseil', 'garder', 'danger', 'mechant', 'pouvoir', 'repar'],
+          lines: [['content', "Tu avais bien compris qu’il voulait les protéger ! Ce qu’on ne savait pas, c’est que les souvenirs les protégeaient aussi."],
+                  ['malicieux', "Bon, je retire mon idée de cachette sous le lit. La tienne était bien meilleure."]] }
+      ],
+      recallOther: [['rire', "Pas tout à fait… Mais avoue que personne n’aurait deviné qu’il y avait des souvenirs cachés avec les fragments !"],
+                    ['serein', "Même pas moi. Et pourtant, j’ai un excellent flair. Enfin… un excellent nez."]],
+      recallNone: [['reflexion', "Tout à l’heure, on ne savait pas pourquoi les éclats étaient cachés. Maintenant, tout s’explique : des fragments ET des souvenirs ! Ma cachette sous le lit n’aurait jamais suffi."]],
+      truth: "Les vingt-quatre éclats ne sont pas tous de vrais morceaux de l’Étoile : beaucoup sont des souvenirs scellés. Les souvenirs protègent les fragments, et les fragments protègent ce que les souvenirs racontent."
+    },
+    brille: {
+      day: 23, title: "Pourquoi l’Étoile brille",
+      q: "D’après toi, pourquoi l’Étoile brille-t-elle ? Qu’est-ce qui lui donne toute cette lumière ?",
+      thanks: [['determine', "Garde bien cette idée au chaud. Enfin, au frais. Bref, garde-la : j’ai l’impression qu’on va en avoir besoin ici."]],
+      thanksNone: [['serein', "C’est une très grande question pour un tout petit bonhomme de neige… Peut-être que cette cheminée va nous aider."]],
+      recallIntro: [['reflexion', "En arrivant devant la cheminée, tu pensais : « {idee} »."]],
+      tiers: [
+        { keys: ['partag', 'ensemble', 'souvenir', 'tradition', 'pardon', 'bont', 'gentil', 'famille', 'ami', 'habitant', 'gens', 'donn', 'offr', 'transm', 'aime', 'amour', 'coeur'],
+          lines: [['emerveille', "Tu le savais déjà ! Avant même qu’on ouvre les boîtes…"],
+                  ['amoureux', "Je crois que c’est pour ça que c’est toi qui es venue jusqu’ici. Et pas quelqu’un d’autre."]] },
+        { keys: ['noel', 'magie', 'joie', 'fete', 'lumiere', 'espoir', 'reve', 'croi', 'bonheur', 'sourire'],
+          lines: [['content', "Tu n’étais vraiment pas loin ! La magie de Noël, c’est justement tout ce qu’on partage."],
+                  ['malicieux', "Moi, j’aurais dit « les guirlandes ». Elles brillent beaucoup, elles aussi… Mais je crois que ce n’est pas pareil."]] }
+      ],
+      recallOther: [['serein', "Ce n’était pas tout à fait ça… mais ce n’était pas facile ! Le Conseil n’avait pas compris en des centaines d’années."],
+                    ['rire', "Et toi, tu as trouvé la réponse en une seule aventure. Avec mon aide, évidemment."]],
+      recallNone: [['emerveille', "En arrivant, on ne savait pas pourquoi l’Étoile brillait. Maintenant, on sait : grâce à tout ce que les habitants partagent. Les fêtes, les souvenirs, les gestes de bonté…"]],
+      truth: "L’Étoile brille grâce à ce que les habitants partagent : les traditions, le partage, les moments ensemble, la mémoire et le pardon. Elle était devenue trop puissante parce qu’elle gardait tout pour elle : la nouvelle magie devra circuler entre tous."
+    }
   };
 })();

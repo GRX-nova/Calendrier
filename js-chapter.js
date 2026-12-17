@@ -22,11 +22,63 @@
     await G.panels.acquireDoc(id, o);
   }
 
+  /* ---------- « Et toi, qu'en penses-tu ? » (data/days.js → Game.data.theories) ---------- */
+  const theories = () => { const S = G.store.get(); if (!S.theories || typeof S.theories !== 'object') S.theories = {}; return S.theories; };
+  const clean = (t) => String(t || '').replace(/[*^{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const fl = (arr, idee) => (arr || []).map(([expr, text]) => ({ who: 'flocon', expr, text: text.replace('{idee}', idee || '') }));
+  /** La question : une fenêtre où elle écrit son idée. Une seule fois par question. */
+  async function askTheory(id, o) {
+    const T = G.data.theories && G.data.theories[id];
+    if (!T || theories()[id]) return;
+    const text = await new Promise((resolve) => {
+      let ta = null, ok = null, out = '';
+      const api = G.panels.openModal({
+        title: 'Et toi, qu’en penses-tu ?', className: 'theory-win', dismissible: false,
+        content: (b) => {
+          ta = h('textarea', { class: 'theory-input', rows: '4', maxlength: '300', placeholder: 'Écris ton idée ici…', 'aria-label': 'Ton idée' });
+          ta.addEventListener('input', () => { if (ok) ok.disabled = !ta.value.trim(); });
+          b.append(h('div', { class: 'theory-q' },
+            h('img', { class: 'theory-flocon', src: G.dlg.spriteSrc('reflechit'), alt: '' }),
+            h('p', { html: G.rich(T.q) })), ta,
+            h('p', { class: 'theory-note' }, 'Il n’y a pas de mauvaise réponse : c’est ton idée à toi. Elle sera gardée dans ton Journal, page « Mes théories ».'));
+        },
+        buttons: [
+          { label: 'Je ne sais pas encore', class: 'ghost', onClick: (a) => { out = ''; a.close(); } },
+          { label: 'C’est mon idée !', class: 'primary', disabled: true, onClick: (a) => { out = clean(ta.value); a.close(); } }
+        ],
+        onClose: () => resolve(out)
+      });
+      ok = api.foot.querySelector('.btn.primary');
+    });
+    theories()[id] = { text, at: G.time.iso(), day: T.day };
+    G.store.save();
+    for (const l of fl(text ? T.thanks : T.thanksNone)) await G.dlg.say(l, { skippable: false });
+  }
+  /** Le rappel, après la révélation : « tu pensais que… ». */
+  async function recallTheory(id, o) {
+    const T = G.data.theories && G.data.theories[id], rec = theories()[id];
+    if (!T || !rec) return;
+    if (!rec.revealed) { rec.revealed = G.time.iso(); G.store.save(); }
+    let lines = T.recallNone;
+    if (rec.text) {                                           // sa réaction dépend de ce qu'elle avait écrit (mots-clés, sans accents)
+      const norm = rec.text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe');
+      const tier = (T.tiers || []).find((t) => t.keys.some((k) => norm.includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))));
+      rec.tier = tier ? (T.tiers.indexOf(tier) + 1) : 0; G.store.save();
+      lines = (T.recallIntro || []).concat(tier ? tier.lines : (T.recallOther || []));
+    }
+    for (const l of fl(lines, rec.text)) {
+      const r = await G.dlg.say(l, { skippable: o.skippable });
+      if (r === 'skip') return 'skip';
+    }
+  }
+
   /* ---------- lecture d'une suite de répliques ---------- */
   async function playLines(lines, o) {
     o = o || {};
     let skipped = false;
     for (const line of lines || []) {
+      if (line.ask) { await askTheory(line.ask, o); continue; }               // (même si on a passé la scène : la question n'est posée qu'une fois)
+      if (line.recall) { if (!skipped && (await recallTheory(line.recall, o)) === 'skip') skipped = true; continue; }
       if (line.fx) await runFx(line.fx);
       if (line.scene) await G.scene.showPlace(line.scene);     // (changement de décor en plein chapitre, ex. le feu qui s'allume)
       if (line.doc) await grantDoc(line.doc, { fast: !!line.fast });
@@ -446,5 +498,5 @@
   }
   function quit() { G.abortAll(); }
 
-  G.chapter = { grantDoc, isActive, currentDay, onSpot, openDay, replay, mini, playLines, floconArrives, awaken, goZone, goToDay, toggleMap, back, quit, arrive };
+  G.chapter = { askTheory, recallTheory, grantDoc, isActive, currentDay, onSpot, openDay, replay, mini, playLines, floconArrives, awaken, goZone, goToDay, toggleMap, back, quit, arrive };
 })();

@@ -206,7 +206,8 @@
     o = o || {};
     let tab = o.tab || 'story', curDoc = o.doc || null, zoneSel = null, curPerson = o.person || null;
     const S = () => G.store.get();
-    const TITLES = { story: "Journal d'aventure", docs: "Carnet d'indices", people: 'Personnages', souv: 'Album de souvenirs' };
+    const TITLES = { story: "Journal d'aventure", docs: "Carnet d'indices", people: 'Personnages', souv: 'Album de souvenirs', theo: 'Mes théories' };
+    const myTheories = () => { const T = G.data.theories || {}, mine = (S().theories) || {}; return Object.keys(T).filter((k) => mine[k]).map((k) => ({ id: k, def: T[k], rec: mine[k] })); };
     let lastKey = '';                                   // (avant openModal : le premier rendu s'en sert)
     const m = openModal({ title: TITLES[tab], className: 'journal', content: (b) => render(b) });
     const fin = G.souvenirs ? G.souvenirs.checkFinal() : [];                 // (la grande photo de l'album, si elle vient d'être méritée)
@@ -225,8 +226,9 @@
         tabBtn('story', "L'histoire jusqu'ici"),
         tabBtn('docs', `Carnet d'indices (${G.store.docList().filter((d) => G.store.docDef(d.id)).length})`),
         tabBtn('people', `Personnages (${nPeople}/${G.data.people.length})`),
-        G.souvenirs ? tabBtn('souv', `Souvenirs (${G.souvenirs.count()}/${G.souvenirs.total()})`) : null),
-        tab === 'story' ? story() : tab === 'docs' ? docs() : tab === 'souv' ? G.souvenirs.albumTab() : people());
+        G.souvenirs ? tabBtn('souv', `Souvenirs (${G.souvenirs.count()}/${G.souvenirs.total()})`) : null,
+        myTheories().length ? tabBtn('theo', `Mes théories (${myTheories().length})`) : null),
+        tab === 'story' ? story() : tab === 'docs' ? docs() : tab === 'souv' ? G.souvenirs.albumTab() : tab === 'theo' ? theoriesTab() : people());
       lastKey = tab + '|' + zoneSel + '|' + (tab === 'people' ? curPerson : curDoc);
       if (keep.sameTab) {
         b.scrollTop = keep.body;
@@ -234,6 +236,18 @@
         const w = b.querySelector('.nb-wrap'); if (w) w.scrollTop = keep.wrap;
         const pg = b.querySelector('.nb-page'); if (pg && keep.samePage) pg.scrollTop = keep.page;
       }
+    }
+
+    /* --- mes théories : ce qu'elle pensait avant chaque grande révélation (data/days.js → theories) --- */
+    function theoriesTab() {
+      return h('div', { class: 'theo-list' },
+        h('p', { class: 'theo-intro' }, 'Avant chaque grande révélation, Flocon t’a demandé ton avis. Voici ce que tu pensais… et ce qu’on a découvert ensuite.'),
+        ...myTheories().map(({ def, rec }) => h('article', { class: 'theo-card' + (rec.revealed ? ' revealed' : '') },
+          h('h3', null, `Jour ${def.day} · ${def.title}`),
+          h('p', { class: 'theo-q', html: G.rich(def.q) }),
+          h('p', { class: 'theo-mine' }, h('span', null, 'Ton idée'), rec.text ? '« ' + rec.text + ' »' : 'Tu ne savais pas encore.'),
+          rec.revealed ? h('p', { class: 'theo-truth' }, h('span', null, 'Ce qu’on a découvert'), G.plain ? G.plain(def.truth) : def.truth)
+            : h('p', { class: 'theo-wait' }, 'La réponse arrive bientôt…'))));
     }
 
     /* --- le carnet : indices physiques, rangés par zone --- */

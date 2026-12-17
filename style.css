@@ -1093,3 +1093,22 @@ body.test-jeux #title-screen, body.test-jeux #hud, body.test-jeux #companion, bo
 .tj-name small { color: var(--ink2); font-size: 12.5px; }
 .tj-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: center; }
 @media (max-width: 520px) { .tj-row { flex-wrap: wrap; } .tj-name { flex-basis: 100%; } }
+
+/* « ET TOI, QU'EN PENSES-TU ? » (js/chapter.js → askTheory) et le Journal → « Mes théories » */
+.theory-win { width: min(560px, 94vw); }
+.theory-q { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.theory-q p { margin: 0; font-size: 17px; line-height: 1.45; }
+.theory-flocon { width: 96px; height: 96px; object-fit: contain; flex: none; filter: drop-shadow(0 4px 6px #0003); }
+.theory-input { display: block; width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--gold2); background: #fffdf6; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; }
+.theory-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(201 162 58 / .3); }
+.theory-note { margin: 8px 0 0; font-size: 13px; color: var(--ink2); font-style: italic; }
+.theo-list { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 10px; }
+.theo-intro { margin: 0 0 4px; color: var(--ink2); font-style: italic; }
+.theo-card { padding: 12px 14px; border-radius: 14px; background: rgb(255 255 255 / .45); border: 1px solid var(--paper3); }
+.theo-card h3 { margin: 0 0 6px; font-family: var(--ui-font); font-size: 15px; }
+.theo-card p { margin: 6px 0 0; line-height: 1.45; }
+.theo-q { font-style: italic; color: var(--ink2); }
+.theo-mine span, .theo-truth span { display: block; font-family: var(--ui-font); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin-bottom: 2px; }
+.theo-mine { font-size: 16px; }
+.theo-truth { padding-top: 6px; border-top: 1px dashed var(--paper3); }
+.theo-wait { color: var(--ink2); font-style: italic; }
